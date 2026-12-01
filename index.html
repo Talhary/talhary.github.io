@@ -2,10 +2,236 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="0eyW0zeu_gIlbdkaZUCSYkcfh9fMwwXT3r_XzbgK_aY" />
-  <title>Talha</title>
+  <title>TalhaTechs – Fast, private Windows software built in Rust</title>
+  <meta name="description" content="TalhaTechs is a Windows software studio by Muhammad Talha. We make FilesPro, Noyare and LocalCast: native Rust apps on the Microsoft Store with no accounts, no ads and no telemetry.">
+  <link rel="canonical" href="https://talhary.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TalhaTechs">
+  <meta property="og:title" content="TalhaTechs – Fast, private Windows software built in Rust">
+  <meta property="og:description" content="A Windows software studio. FilesPro, Noyare and LocalCast: native Rust apps with no accounts, no ads and no telemetry.">
+  <meta property="og:url" content="https://talhary.github.io/">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f59e0b'/%3E%3Cpath d='M8 9h16v4h-6v12h-4V13H8z' fill='%231c1917'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TalhaTechs",
+    "url": "https://talhary.github.io/",
+    "logo": "https://talhary.github.io/assets/wordmark.webp",
+    "email": "talhariaz5425869@gmail.com",
+    "founder": { "@type": "Person", "name": "Muhammad Talha" },
+    "foundingDate": "2024",
+    "sameAs": [
+      "https://talhatechs.co.uk/",
+      "https://github.com/talhary",
+      "https://www.linkedin.com/in/talha-dv/"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #fbfaf7; --surface: #ffffff; --ink: #1c1917; --ink-2: #44403c; --muted: #78716c;
+      --line: #e7e5e4; --brand: #f59e0b; --brand-ink: #b45309; --brand-soft: #fef3c7;
+      --radius: 16px; --gutter: 24px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #14120f; --surface: #1c1a17; --ink: #f5f5f4; --ink-2: #d6d3d1; --muted: #a8a29e;
+        --line: #2e2b27; --brand: #fbbf24; --brand-ink: #fcd34d; --brand-soft: #3a2a0c;
+      }
+      :root:not([data-theme="light"]) .wordmark { filter: brightness(0) invert(1); }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--brand-ink); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--gutter); }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    .wordmark { height: 30px; width: auto; display: block; }
+    .nav nav { display: flex; gap: 22px; font-size: 15px; }
+    .nav nav a { color: var(--ink-2); text-decoration: none; }
+    .nav nav a:hover { color: var(--ink); }
+    .hero { padding: 88px 0 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-ink); }
+    h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; letter-spacing: -.03em; margin: 14px 0 20px; max-width: 14ch; }
+    h1 span { color: var(--brand); }
+    .lede { font-size: 19px; color: var(--ink-2); max-width: 60ch; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; max-width: 640px; }
+    .stat { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 16px 18px; }
+    .stat b { display: block; font-size: 26px; letter-spacing: -.02em; }
+    .stat span { color: var(--muted); font-size: 14px; }
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(28px, 3.6vw, 38px); letter-spacing: -.02em; line-height: 1.15; margin: 10px 0 12px; }
+    .sub { color: var(--muted); max-width: 62ch; margin-bottom: 32px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .card h3 { font-size: 19px; letter-spacing: -.01em; }
+    .card p { color: var(--ink-2); font-size: 15.5px; }
+    .app-head { display: flex; align-items: center; gap: 14px; }
+    .app-head img { width: 48px; height: 48px; border-radius: 12px; }
+    .app-head small { display: block; color: var(--muted); font-size: 13.5px; }
+    .tag { align-self: flex-start; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--brand-soft); color: var(--brand-ink); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; }
+    .links a { text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    ul.ticks { list-style: none; display: grid; gap: 8px; }
+    ul.ticks li { position: relative; padding-left: 24px; color: var(--ink-2); font-size: 15.5px; }
+    ul.ticks li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--brand); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .chips span { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 4px 12px; font-size: 14px; color: var(--ink-2); }
+    .steps { counter-reset: s; }
+    .steps .card h3::before { counter-increment: s; content: counter(s) ". "; color: var(--brand); }
+    .founder { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: start; }
+    footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    footer a { color: var(--ink-2); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    @media (max-width: 860px) {
+      .grid, .grid.two, .founder { grid-template-columns: 1fr; }
+      .nav nav { display: none; }
+      .hero { padding: 56px 0 40px; }
+    }
+    @media (max-width: 480px) { :root { --gutter: 16px; } .stats { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <p>FilesPro root</p>
+  <header>
+    <div class="wrap nav">
+      <a href="./" aria-label="TalhaTechs home"><img class="wordmark" src="assets/wordmark.webp" alt="TalhaTechs" width="164" height="30"></a>
+      <nav aria-label="Sections">
+        <a href="#apps">Apps</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Windows software studio · since 2024</span>
+        <h1>Fast, private Windows software <span>built in Rust.</span></h1>
+        <p class="lede">TalhaTechs makes Windows software that pairs low-level performance with a polished user experience. Our apps are written in Rust against native Windows APIs, ship as small packages on the Microsoft Store, and never phone home.</p>
+        <div class="stats">
+          <div class="stat"><b>Native</b><span>Rust, small installs</span></div>
+          <div class="stat"><b>Zero</b><span>telemetry, by design</span></div>
+          <div class="stat"><b>2</b><span>apps on the Microsoft Store</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="apps">
+      <div class="wrap">
+        <span class="eyebrow">Apps</span>
+        <h2>Software we publish.</h2>
+        <p class="sub">No accounts, no ads, no telemetry. Each app has its own website, privacy policy and support.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="app-head"><img src="assets/filespro-64.webp" alt="" width="48" height="48"><div><h3>FilesPro</h3><small>Dual-pane file manager for Windows</small></div></div>
+            <p>A fast, keyboard-first file manager: two panes, tabs, instant search, and an operation queue you can pause, resume and undo. FilesPro 1.2 adds Google Drive: browse it like any folder and keep folders in sync.</p>
+            <span class="tag">Microsoft Store</span>
+            <div class="links">
+              <a href="filespro/">Website</a>
+              <a href="filespro/privacy.html">Privacy policy</a>
+              <a href="filespro/terms.html">Terms</a>
+              <a href="https://apps.microsoft.com/detail/9NTKTTNK7JXX">Store</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="app-head"><img src="assets/noyare-64.webp" alt="" width="48" height="48"><div><h3>Noyare</h3><small>Forensic system monitor for Windows</small></div></div>
+            <p>A system monitor and utility suite built natively in Rust: process and trust manager, port inspector, DNS sniffer, storage cleaner, startup manager and more, thirteen tools in an 18 MB install.</p>
+            <span class="tag">Free on the Microsoft Store</span>
+            <div class="links">
+              <a href="noyare-home/">Website</a>
+              <a href="https://apps.microsoft.com/detail/9PL83RF36NP4">Store</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="app-head"><img src="assets/localcast-64.webp" alt="" width="48" height="48"><div><h3>LocalCast Doc Converter</h3><small>Offline document, image and PDF converter</small></div></div>
+            <p>Document, image and PDF conversion for Windows that runs 100% offline. Your files never leave your computer: 20+ formats, zero bytes uploaded.</p>
+            <span class="tag">Coming soon</span>
+            <div class="links">
+              <a href="https://talhatechs.co.uk/products/">Details</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <span class="eyebrow">Services</span>
+        <h2>Desktop apps, web platforms and tooling, built properly.</h2>
+        <p class="sub">Alongside our own apps, we build software for others.</p>
+        <div class="grid two">
+          <div class="card"><h3>Native desktop software</h3><p>Lightweight Windows applications in Rust, Tauri, egui and WinUI 3 for system telemetry, diagnostics, file tooling and resource optimisation. Packaged as MSIX and published to the Microsoft Store.</p></div>
+          <div class="card"><h3>Full-stack web platforms</h3><p>Production web products on Next.js, React, Node.js and PostgreSQL, with server-side rendering, authentication, payments and observability built in.</p></div>
+          <div class="card"><h3>Developer tooling</h3><p>Command-line utilities, proxy daemons, tunnels and tool suites that make engineering teams faster.</p></div>
+          <div class="card"><h3>Automation and data pipelines</h3><p>Scrapers, data pipelines and bots that replace manual workflows and run reliably in Docker.</p></div>
+        </div>
+        <div class="chips" aria-label="Technologies">
+          <span>Rust</span><span>Tauri</span><span>egui</span><span>WinUI 3</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span><span>MongoDB</span><span>Docker</span>
+        </div>
+        <div class="grid steps" style="margin-top:32px">
+          <div class="card"><h3>Scope</h3><p>A short call and a written scope with fixed deliverables.</p></div>
+          <div class="card"><h3>Build</h3><p>Weekly builds, with tests and performance budgets from day one.</p></div>
+          <div class="card"><h3>Ship</h3><p>Store submission, deployment or hand-over with documentation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap founder">
+        <div>
+          <span class="eyebrow">About</span>
+          <h2>Made by Muhammad Talha.</h2>
+          <p class="sub" style="margin-bottom:16px">TalhaTechs is run by Muhammad Talha, a software engineer with a BS in Computer Science from Quaid-e-Azam University. He builds lightweight desktop tools, production web platforms and developer utilities, and works as a full-stack engineer. TalhaTechs publishes its apps on the Microsoft Store under the TalhaTechs publisher name.</p>
+          <div class="links">
+            <a href="https://talhatechs.co.uk/">talhatechs.co.uk</a>
+            <a href="https://talhacodes.site">Portfolio</a>
+            <a href="https://github.com/talhary">GitHub</a>
+            <a href="https://www.linkedin.com/in/talha-dv/">LinkedIn</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How we build</h3>
+          <ul class="ticks">
+            <li><b>Measure everything.</b> Performance budgets from the first build.</li>
+            <li><b>Private by default.</b> No accounts, ads or telemetry.</li>
+            <li><b>Keyboard first.</b> Every action reachable without the mouse.</li>
+            <li><b>Ship small.</b> Native code and small installs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <span class="eyebrow">Contact</span>
+        <h2>Support, feedback or a new project.</h2>
+        <p class="sub">Email is the fastest way to reach us. We reply within two working days.</p>
+        <p style="font-size:19px;font-weight:600"><a href="mailto:talhariaz5425869@gmail.com">talhariaz5425869@gmail.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 TalhaTechs. All rights reserved.</span>
+      <nav aria-label="Footer">
+        <a href="filespro/">FilesPro</a>
+        <a href="filespro/privacy.html">FilesPro privacy policy</a>
+        <a href="filespro/terms.html">FilesPro terms</a>
+        <a href="noyare-home/">Noyare</a>
+        <a href="https://talhatechs.co.uk/">talhatechs.co.uk</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
